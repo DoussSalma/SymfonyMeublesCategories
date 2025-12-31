@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3>{{ titre }}</h3>
+                </div>
+                <div class="card-body">
+                    {{ form_start(f) }}
+                        <div class="form-group mb-3">
+                            {{ form_label(f.nomCategory, 'Nom de la catégorie', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.nomCategory, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Canapés, Tables, Chaises...'}}) }}
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('liste_categories') }}" class="btn btn-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-success">Valider</button>
+                        </div>
+                    {{ form_end(f) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

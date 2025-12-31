@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3>{{ titre }}</h3>
+                </div>
+                <div class="card-body">
+                    {{ form_start(f) }}
+                        <div class="form-group mb-3">
+                            {{ form_label(f.nom, 'Nom du meuble', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.nom, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Canapé vintage'}}) }}
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(f.prix, 'Prix (€)', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.prix, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 150.00'}}) }}
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(f.description, 'Description', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.description, {'attr': {'class': 'form-control', 'rows': '4', 'placeholder': 'Décrivez le meuble...'}}) }}
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(f.imageFile, 'Image du meuble', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.imageFile, {'attr': {'class': 'form-control'}}) }}
+                            <small class="form-text text-muted">Sélectionnez une image du meuble</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(f.since, 'Date d\'ajout', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.since, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(f.category, 'Catégorie', {'label_attr': {'class': 'font-weight-bold'}}) }}
+                            {{ form_widget(f.category, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('home') }}" class="btn btn-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-success btn-lg">Valider</button>
+                        </div>
+                    {{ form_end(f) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

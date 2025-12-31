@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'Image #{{ image.id }}{% endblock %}
+
+{% block body %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .form-title {
+        text-align: center;
+        color: #667eea;
+        margin-bottom: 30px;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+    .preview-image {
+        width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+    .form-label {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 8px;
+    }
+</style>
+
+<div class="container">
+    <div class="form-container">
+        <h1 class="form-title">✏️ Modifier l'Image</h1>
+        
+        {% if image.imageName %}
+            <img src="{{ asset('uploads/images/' ~ image.imageName) }}" alt="{{ image.alt }}" class="preview-image" onerror="this.src='https://via.placeholder.com/600x300?text=Aperçu'">
+        {% endif %}
+        
+        {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.imageName, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.imageName, {'attr': {'class': 'form-control'}}) }}
+                <small class="form-text text-muted">Le fichier doit être dans public/uploads/images/</small>
+            </div>
+            
+            <div class="mb-3">
+                {{ form_label(form.alt, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.alt, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            
+            <div class="text-center mt-4">
+                {{ form_widget(form.valider, {'attr': {'class': 'btn btn-warning btn-lg'}}) }}
+                <a href="{{ path('app_image_index') }}" class="btn btn-secondary btn-lg">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+        
+        <hr class="my-4">
+        
+        <form method="post" action="{{ path('app_image_delete', {'id': image.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette image?');">
+            <button class="btn btn-danger w-100">🗑️ Supprimer cette image</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

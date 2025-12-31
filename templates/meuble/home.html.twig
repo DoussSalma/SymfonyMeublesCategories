@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vente de Meubles d'Occasion{% endblock %}
+
+{% block body %}
+<div class="container">
+    <header class="my-5 text-center">
+        <h1 class="display-4">Meubles d'Occasion</h1>
+        <p class="lead">Trouvez le meuble parfait pour votre intérieur</p>
+    </header>
+
+    <!-- Barre de recherche -->
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            {{ form_start(form, {'attr': {'class': 'form-inline justify-content-center'}}) }}
+                <div class="form-group mx-2">
+                    {{ form_widget(form.critere, {'attr': {'class': 'form-control', 'placeholder': 'Rechercher un meuble...'}}) }}
+                </div>
+                {{ form_widget(form.Valider, {'attr': {'class': 'btn btn-primary'}}) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <!-- Section Catégories -->
+    <section class="categories-section mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Catégories</h2>
+            <a href="{{ path('liste_categories') }}" class="btn btn-outline-secondary">Gérer les catégories</a>
+        </div>
+        
+        <div class="row">
+            {% for category in lesCategories %}
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card category-card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ category.nomCategory }}</h5>
+                        <p class="text-muted">{{ category.meubles|length }} meuble(s)</p>
+                        <a href="{{ path('meubles_par_categorie', {'id': category.id}) }}" class="btn btn-sm btn-primary">Voir</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Section Meubles -->
+    <section class="meubles-section">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Nos Meubles</h2>
+            <a href="{{ path('add_meuble') }}" class="btn btn-success">Ajouter un meuble</a>
+        </div>
+
+        <div class="row">
+            {% for meuble in lesMeubles %}
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card meuble-card h-100 shadow-sm">
+                    <img src="{{ meuble.image }}" class="card-img-top" alt="{{ meuble.nom }}" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ meuble.nom }}</h5>
+                        <p class="card-text text-muted small">{{ meuble.description|slice(0, 80) }}...</p>
+                        <p class="text-primary font-weight-bold">{{ meuble.prix }} €</p>
+                        <small class="text-muted">Catégorie: {{ meuble.category.nomCategory }}</small>
+                        <div class="mt-auto pt-2">
+                            <a href="{{ path('edit_meuble', {'id': meuble.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                            <a href="{{ path('delete_meuble', {'id': meuble.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr?')">Supprimer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<style>
+    .category-card {
+        transition: transform 0.2s;
+        border-radius: 10px;
+    }
+    .category-card:hover {
+        transform: translateY(-5px);
+    }
+    .meuble-card {
+        transition: transform 0.2s;
+        border-radius: 10px;
+    }
+    .meuble-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}
