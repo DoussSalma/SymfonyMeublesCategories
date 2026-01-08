@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ meuble.nom }}{% endblock %}
+
+{% block body %}
+<style>
+    .meuble-detail {
+        max-width: 900px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    .meuble-image {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+    .meuble-info {
+        padding: 40px;
+    }
+    .price-tag {
+        font-size: 2rem;
+        color: #28a745;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container">
+    <div class="meuble-detail">
+        {% if meuble.image %}
+            <img src="{{ meuble.image }}" alt="{{ meuble.nom }}" class="meuble-image">
+        {% else %}
+            <img src="https://via.placeholder.com/900x400?text=Pas+d%27image" alt="Pas d'image" class="meuble-image">
+        {% endif %}
+        
+        <div class="meuble-info">
+            <h1>{{ meuble.nom }}</h1>
+            
+            <p class="price-tag">{{ meuble.prix }} DT</p>
+            
+            <div class="mb-4">
+                <span class="badge bg-info">{{ meuble.category.nomCategory }}</span>
+            </div>
+            
+            <h4>Description</h4>
+            <p>{{ meuble.description }}</p>
+            
+            <hr>
+            
+            <p class="text-muted">
+                <small>Ajouté le : {{ meuble.since|date('d/m/Y à H:i') }}</small>
+            </p>
+            
+            <div class="mt-4">
+                <a href="{{ path('home') }}" class="btn btn-secondary">← Retour</a>
+                <a href="{{ path('edit_meuble', {'id': meuble.id}) }}" class="btn btn-warning">✏️ Modifier</a>
+                <a href="{{ path('delete_meuble', {'id': meuble.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr?')">🗑️ Supprimer</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

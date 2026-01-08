@@ -2,9 +2,10 @@
 
 namespace App\Entity;
 
+use App\Repository\MeublesRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: MeublesRepository::class)]  // ← AJOUTÉ ICI
 #[ORM\Table(name: 'meubles')]
 class Meubles
 {

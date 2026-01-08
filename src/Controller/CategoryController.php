@@ -7,24 +7,17 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use App\Entity\Category;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
+use App\Form\CategoryType;
 use Symfony\Component\HttpFoundation\Request;
 
 class CategoryController extends AbstractController
 {
-    private $em;
-
-    public function __construct(EntityManagerInterface $em)
-    {
-        $this->em = $em;
-    }
-
     // LISTE DES CATÉGORIES
     #[Route('/categories', name: 'liste_categories')]
-    public function listeCategories(): Response
+    public function listeCategories(EntityManagerInterface $entityManager): Response
     {
-        $lesCategories = $this->em->getRepository(Category::class)->findAll();
+        $repo = $entityManager->getRepository(Category::class);
+        $lesCategories = $repo->findAll();
 
         return $this->render('category/categories.html.twig', [
             'lesCategories' => $lesCategories
@@ -33,20 +26,16 @@ class CategoryController extends AbstractController
 
     // AJOUTER UNE CATÉGORIE
     #[Route('/categorie/ajouter', name: 'add_category')]
-    public function ajouterCategorie(Request $request): Response
+    public function ajouterCategorie(Request $request, EntityManagerInterface $entityManager): Response
     {
         $category = new Category();
 
-        $form = $this->createFormBuilder($category)
-            ->add('nomCategory', TextType::class, ['label' => 'Nom de la catégorie'])
-            ->add('valider', SubmitType::class, ['label' => 'Ajouter'])
-            ->getForm();
-
+        $form = $this->createForm(CategoryType::class, $category);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->em->persist($category);
-            $this->em->flush();
+        if ($form->isSubmitted()) {
+            $entityManager->persist($category);
+            $entityManager->flush();
             return $this->redirectToRoute('liste_categories');
         }
 
@@ -58,23 +47,19 @@ class CategoryController extends AbstractController
 
     // MODIFIER UNE CATÉGORIE
     #[Route('/categorie/edit/{id}', name: 'edit_category')]
-    public function modifierCategorie(Request $request, int $id): Response
+    public function modifierCategorie(Request $request, $id, EntityManagerInterface $entityManager): Response
     {
-        $category = $this->em->getRepository(Category::class)->find($id);
+        $category = $entityManager->getRepository(Category::class)->find($id);
 
         if (!$category) {
-            throw $this->createNotFoundException('Catégorie introuvable avec l\'id ' . $id);
+            throw $this->createNotFoundException('Catégorie introuvable');
         }
 
-        $form = $this->createFormBuilder($category)
-            ->add('nomCategory', TextType::class, ['label' => 'Nom de la catégorie'])
-            ->add('Valider', SubmitType::class, ['label' => 'Modifier'])
-            ->getForm();
-
+        $form = $this->createForm(CategoryType::class, $category);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->em->flush();
+        if ($form->isSubmitted()) {
+            $entityManager->flush();
             return $this->redirectToRoute('liste_categories');
         }
 
@@ -86,28 +71,28 @@ class CategoryController extends AbstractController
 
     // SUPPRIMER UNE CATÉGORIE
     #[Route('/categorie/supp/{id}', name: 'delete_category')]
-    public function supprimerCategorie(int $id): Response
+    public function supprimerCategorie($id, EntityManagerInterface $entityManager): Response
     {
-        $category = $this->em->getRepository(Category::class)->find($id);
+        $category = $entityManager->getRepository(Category::class)->find($id);
 
         if (!$category) {
-            throw $this->createNotFoundException('Catégorie introuvable avec l\'id ' . $id);
+            throw $this->createNotFoundException('Catégorie introuvable');
         }
 
-        $this->em->remove($category);
-        $this->em->flush();
+        $entityManager->remove($category);
+        $entityManager->flush();
 
         return $this->redirectToRoute('liste_categories');
     }
 
     // AFFICHER MEUBLES PAR CATÉGORIE
     #[Route('/categorie/{id}/meubles', name: 'meubles_par_categorie')]
-    public function meublesByCategorie(int $id): Response
+    public function meublesByCategorie($id, EntityManagerInterface $entityManager): Response
     {
-        $category = $this->em->getRepository(Category::class)->find($id);
+        $category = $entityManager->getRepository(Category::class)->find($id);
 
         if (!$category) {
-            throw $this->createNotFoundException('Catégorie introuvable avec l\'id ' . $id);
+            throw $this->createNotFoundException('Catégorie introuvable');
         }
 
         $lesMeubles = $category->getMeubles();

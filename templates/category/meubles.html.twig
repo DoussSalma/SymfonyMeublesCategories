@@ -1,0 +1,223 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category.nomCategory }} - Meubles{% endblock %}
+
+{% block body %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+        padding: 50px 0;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .btn-back {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-back:hover {
+        background: rgba(255,255,255,0.3);
+        color: white;
+    }
+
+    .meuble-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .meuble-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .meuble-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .meuble-card-body {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .meuble-card h5 {
+        color: #2c3e50;
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .meuble-description {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .meuble-price {
+        color: #d4af37;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .meuble-date {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 15px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .card-actions .btn {
+        flex: 1;
+        padding: 8px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .btn-voir {
+        background: #2c3e50;
+        color: white;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-voir:hover {
+        background: #1a252f;
+        color: white;
+    }
+
+    .btn-edit {
+        background: #f39c12;
+        color: white;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-edit:hover {
+        background: #e67e22;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-delete:hover {
+        background: #c0392b;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .empty-state h3 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .empty-state p {
+        color: #6c757d;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        font-family: 'Lato', sans-serif;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h1>Catégorie : {{ category.nomCategory }}</h1>
+        <a href="{{ path('home') }}" class="btn-back mt-3">← Retour à l'accueil</a>
+    </div>
+</div>
+
+<div class="container mb-5">
+    {% if lesMeubles is empty %}
+        <div class="empty-state">
+            <h3>Aucun meuble dans cette catégorie</h3>
+            <p>Commencez par ajouter des meubles à cette catégorie</p>
+            <a href="{{ path('add_meuble') }}" class="btn-add">+ Ajouter un meuble</a>
+        </div>
+    {% else %}
+        <div class="row">
+            {% for meuble in lesMeubles %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="meuble-card">
+                    <img src="{{ meuble.image }}" alt="{{ meuble.nom }}" onerror="this.src='https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400'">
+                    <div class="meuble-card-body">
+                        <h5>{{ meuble.nom }}</h5>
+                        <p class="meuble-description">{{ meuble.description|slice(0, 80) }}...</p>
+                        <p class="meuble-price">{{ meuble.prix }} €</p>
+                        <p class="meuble-date">Ajouté le: {{ meuble.since|date('d/m/Y') }}</p>
+                        <div class="card-actions">
+                            <a href="{{ path('voir_meuble', {'id': meuble.id}) }}" class="btn btn-voir">Voir</a>
+                            <a href="{{ path('edit_meuble', {'id': meuble.id}) }}" class="btn btn-edit">Modifier</a>
+                            <a href="{{ path('delete_meuble', {'id': meuble.id}) }}" class="btn btn-delete" onclick="return confirm('Êtes-vous sûr?')">Supprimer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

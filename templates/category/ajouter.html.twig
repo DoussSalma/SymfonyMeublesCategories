@@ -3,28 +3,130 @@
 {% block title %}{{ titre }}{% endblock %}
 
 {% block body %}
-<div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-success text-white">
-                    <h3>{{ titre }}</h3>
-                </div>
-                <div class="card-body">
-                    {{ form_start(f) }}
-                        <div class="form-group mb-3">
-                            {{ form_label(f.nomCategory, 'Nom de la catégorie', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.nomCategory, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Canapés, Tables, Chaises...'}}) }}
-                        </div>
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 60px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
 
-                        <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ path('liste_categories') }}" class="btn btn-secondary">Annuler</a>
-                            <button type="submit" class="btn btn-success">Valider</button>
-                        </div>
-                    {{ form_end(f) }}
-                </div>
-            </div>
+    .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .form-header h1 {
+        color: #2c3e50;
+        font-size: 2rem;
+        font-weight: 600;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 14px 20px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .form-control:focus {
+        border-color: #d4af37;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .form-text {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-top: 5px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: space-between;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #f0f0f0;
+    }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+        padding: 12px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-cancel:hover {
+        background: #5a6268;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+        color: white;
+        padding: 12px 35px;
+        border-radius: 30px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    }
+</style>
+
+<div class="container">
+    <div class="form-container">
+        <div class="form-header">
+            <h1>{{ titre }}</h1>
         </div>
+
+        {{ form_start(f) }}
+            <div class="form-group">
+                {{ form_label(f.nomCategory, 'Nom de la catégorie', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.nomCategory, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Canapés, Tables, Chaises...'}}) }}
+                <small class="form-text">Choisissez un nom descriptif pour votre catégorie</small>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ path('liste_categories') }}" class="btn-cancel">Annuler</a>
+                <button type="submit" class="btn-submit">Valider</button>
+            </div>
+                    {{ form_end(f, {'render_rest': false}) }}
+
     </div>
 </div>
 {% endblock %}

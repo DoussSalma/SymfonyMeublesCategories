@@ -3,54 +3,164 @@
 {% block title %}{{ titre }}{% endblock %}
 
 {% block body %}
-<div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3>{{ titre }}</h3>
-                </div>
-                <div class="card-body">
-                    {{ form_start(f) }}
-                        <div class="form-group mb-3">
-                            {{ form_label(f.nom, 'Nom du meuble', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.nom, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Canapé vintage'}}) }}
-                        </div>
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 50px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
 
-                        <div class="form-group mb-3">
-                            {{ form_label(f.prix, 'Prix (€)', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.prix, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 150.00'}}) }}
-                        </div>
+    .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+    }
 
-                        <div class="form-group mb-3">
-                            {{ form_label(f.description, 'Description', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.description, {'attr': {'class': 'form-control', 'rows': '4', 'placeholder': 'Décrivez le meuble...'}}) }}
-                        </div>
+    .form-header h1 {
+        color: #2c3e50;
+        font-size: 2rem;
+        font-weight: 600;
+        font-family: 'Playfair Display', serif;
+    }
 
-                        <div class="form-group mb-3">
-                            {{ form_label(f.imageFile, 'Image du meuble', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.imageFile, {'attr': {'class': 'form-control'}}) }}
-                            <small class="form-text text-muted">Sélectionnez une image du meuble</small>
-                        </div>
+    .form-group {
+        margin-bottom: 25px;
+    }
 
-                        <div class="form-group mb-3">
-                            {{ form_label(f.since, 'Date d\'ajout', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.since, {'attr': {'class': 'form-control'}}) }}
-                        </div>
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        display: block;
+    }
 
-                        <div class="form-group mb-3">
-                            {{ form_label(f.category, 'Catégorie', {'label_attr': {'class': 'font-weight-bold'}}) }}
-                            {{ form_widget(f.category, {'attr': {'class': 'form-control'}}) }}
-                        </div>
+    .form-control, .form-select {
+        width: 100%;
+        padding: 12px 18px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        font-family: 'Lato', sans-serif;
+    }
 
-                        <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ path('home') }}" class="btn btn-secondary">Annuler</a>
-                            <button type="submit" class="btn btn-success btn-lg">Valider</button>
-                        </div>
-                    {{ form_end(f) }}
-                </div>
-            </div>
+    .form-control:focus, .form-select:focus {
+        border-color: #d4af37;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .form-text {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-top: 5px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: space-between;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #f0f0f0;
+    }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+        padding: 12px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-cancel:hover {
+        background: #5a6268;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+        color: white;
+        padding: 12px 35px;
+        border-radius: 30px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Style pour le file input */
+    input[type="file"] {
+        padding: 10px;
+    }
+</style>
+
+<div class="container">
+    <div class="form-container">
+        <div class="form-header">
+            <h1>{{ titre }}</h1>
         </div>
+
+        {{ form_start(f) }}
+            <div class="form-group">
+                {{ form_label(f.nom, 'Nom du meuble', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.nom, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Canapé vintage en cuir'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(f.prix, 'Prix (DT)', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.prix, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 250.00'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(f.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.description, {'attr': {'class': 'form-control', 'placeholder': 'Décrivez le meuble en détail...'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(f.imageFile, 'Image du meuble', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.imageFile, {'attr': {'class': 'form-control'}}) }}
+                <small class="form-text">Sélectionnez une image du meuble (JPG, PNG)</small>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(f.since, 'Date d\'ajout', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.since, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(f.category, 'Catégorie', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(f.category, {'attr': {'class': 'form-select'}}) }}
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ path('home') }}" class="btn-cancel">Annuler</a>
+                <button type="submit" class="btn-submit">Valider</button>
+            </div>
+                    {{ form_end(f, {'render_rest': false}) }}
     </div>
 </div>
 {% endblock %}

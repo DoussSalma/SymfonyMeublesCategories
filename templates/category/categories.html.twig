@@ -3,19 +3,196 @@
 {% block title %}Gestion des Catégories{% endblock %}
 
 {% block body %}
-<div class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+        padding: 50px 0;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .btn-add-category {
+        background: #d4af37;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-add-category:hover {
+        background: #b8941f;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-back {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .btn-back:hover {
+        background: rgba(255,255,255,0.3);
+        color: white;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .table {
+        margin: 0;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .table thead {
+        background: #2c3e50;
+        color: white;
+    }
+
+    .table thead th {
+        padding: 18px 20px;
+        font-weight: 600;
+        border: none;
+        font-size: 0.95rem;
+    }
+
+    .table tbody td {
+        padding: 18px 20px;
+        vertical-align: middle;
+        color: #495057;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .category-name {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.05rem;
+    }
+
+    .badge-count {
+        background: #e9ecef;
+        color: #495057;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-action {
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-view {
+        background: #2c3e50;
+        color: white;
+    }
+
+    .btn-view:hover {
+        background: #1a252f;
+        color: white;
+    }
+
+    .btn-edit {
+        background: #f39c12;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #e67e22;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #c0392b;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+
+    .empty-state h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
         <h1>Gestion des Catégories</h1>
-        <div>
-            <a href="{{ path('add_category') }}" class="btn btn-success">✨ Ajouter une Catégorie</a>    
-            <a href="{{ path('home') }}" class="btn btn-secondary">Retour à l'accueil</a>
+        <div class="header-actions">
+            <a href="{{ path('add_category') }}" class="btn-add-category">+ Ajouter une Catégorie</a>
+            <a href="{{ path('home') }}" class="btn-back">Retour à l'accueil</a>
         </div>
     </div>
+</div>
 
-    <div class="card">
-        <div class="card-body">
-            <table class="table table-striped table-hover">
-                <thead class="thead-dark">
+<div class="container mb-5">
+    <div class="table-container">
+        {% if lesCategories is empty %}
+            <div class="empty-state">
+                <h3>Aucune catégorie disponible</h3>
+                <p>Commencez par créer votre première catégorie</p>
+                <a href="{{ path('add_category') }}" class="btn-add-category mt-3">+ Ajouter une Catégorie</a>
+            </div>
+        {% else %}
+            <table class="table">
+                <thead>
                     <tr>
                         <th>ID</th>
                         <th>Nom de la catégorie</th>
@@ -27,22 +204,20 @@
                     {% for category in lesCategories %}
                     <tr>
                         <td>{{ category.id }}</td>
-                        <td><strong>{{ category.nomCategory }}</strong></td>
-                        <td>{{ category.meubles|length }} meuble(s)</td>
+                        <td><span class="category-name">{{ category.nomCategory }}</span></td>
+                        <td><span class="badge-count">{{ category.meubles|length }} meuble(s)</span></td>
                         <td>
-                            <a href="{{ path('meubles_par_categorie', {'id': category.id}) }}" class="btn btn-sm btn-info">Voir meubles</a>
-                            <a href="{{ path('edit_category', {'id': category.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
-                            <a href="{{ path('delete_category', {'id': category.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie?')">Supprimer</a>
+                            <div class="action-buttons">
+                                <a href="{{ path('meubles_par_categorie', {'id': category.id}) }}" class="btn-action btn-view">Voir meubles</a>
+                                <a href="{{ path('edit_category', {'id': category.id}) }}" class="btn-action btn-edit">Modifier</a>
+                                <a href="{{ path('delete_category', {'id': category.id}) }}" class="btn-action btn-delete" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie?')">Supprimer</a>
+                            </div>
                         </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="4" class="text-center">Aucune catégorie trouvée</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
-        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
